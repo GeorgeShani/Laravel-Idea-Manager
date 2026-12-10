@@ -1,17 +1,28 @@
 <?php
 
-it('registers a user', function () {
-    visit('/register')
-        ->fill('name', 'John Doe')
+use App\Models\User;
+
+it('logs a user in', function () {
+    User::factory()->create([
+        'email' => 'john@example.com',
+        'password' => 'password123',
+    ]);
+
+    visit('/login')
         ->fill('email', 'john@example.com')
         ->fill('password', 'password123')
-        ->click('Create Account')
+        ->click('@login-button')
         ->assertPathIs('/');
 
     $this->assertAuthenticated();
+});
 
-    expect(Auth::user())->toMatchArray([
-        'name' => 'John Doe',
-        'email' => 'john@example.com'
-    ]);
+it('logs a user out', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user);
+
+    visit('/')->click('Log Out');
+
+    $this->assertGuest();
 });
