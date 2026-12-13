@@ -7,7 +7,7 @@ use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionsController;
 use Illuminate\Support\Facades\Route;
 
-//Route::get('/', fn () => view('welcome'));
+// Route::get('/', fn () => view('welcome'));
 
 Route::redirect('/', '/ideas');
 
