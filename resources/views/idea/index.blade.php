@@ -12,7 +12,7 @@
                     href="/ideas?status={{ $status->value }}"
                     class="btn {{ request('status') === $status->value ? '' : 'btn-outlined' }}"
                 >
-                    {{ $status->label() }} <span class="text-xs pl-3">{{ $statusCounts->get($status->label()) }}</span>
+                    {{ $status->label() }} <span class="text-xs pl-1">({{ $statusCounts->get($status->value) }})</span>
                 </a>
             @endforeach
         </div>
