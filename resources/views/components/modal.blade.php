@@ -20,7 +20,7 @@
     :aria-hidden="!show"
     tabindex="-1"
 >
-    <x-card @click.away="show = false" class="shadow-xl max-w-2xl w-full max-h-[80dvh] overflow-auto">
+    <x-card @click.away="show = false" class="shadow-xl max-w-2xl w-full max-h-[80dvh] overflow-auto scrollbar-none">
         <div class="flex justify-between items-center">
             <h2 id="modal-{{ $name }}-title" class="text-xl font-bold">
                 {{ $title }}

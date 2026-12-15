@@ -22,6 +22,12 @@
         </div>
 
         <div class="mt-8 space-y-6">
+            @if ($idea->image_path)
+                <div class="overflow-hidden rounded-lg">
+                    <img src="{{ asset('storage/' . $idea->image_path) }}" class="w-full h-auto object-cover" alt=""/>
+                </div>
+            @endif
+
             <h1 class="font-bold text-4xl">{{ $idea->title }}</h1>
 
             <div class="mt-2 flex gap-x-3 items-center">
@@ -53,10 +59,12 @@
                                     @method('PATCH')
 
                                     <div class="flex items-center gap-x-3">
-                                        <button type="submit" role="checkbox" class="size-5 flex items-center justify-center rounded-lg text-primary-foreground {{ $step->completed ? 'bg-primary' : 'border border-primary' }}">
+                                        <button type="submit" role="checkbox"
+                                                class="size-5 flex items-center justify-center rounded-lg text-primary-foreground {{ $step->completed ? 'bg-primary' : 'border border-primary' }}">
                                             &check;
                                         </button>
-                                        <span class="{{ $step->completed ? 'line-through text-muted-foreground' : '' }}">{{ $step->description }}</span>
+                                        <span
+                                            class="{{ $step->completed ? 'line-through text-muted-foreground' : '' }}">{{ $step->description }}</span>
                                     </div>
                                 </form>
                             </x-card>
