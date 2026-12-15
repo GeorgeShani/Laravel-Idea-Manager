@@ -34,19 +34,25 @@
                 </div>
             </div>
 
-            <x-card class="mt-6">
-                <div class="text-foreground prose prose-invert max-w-none cursor-pointer">
-                    {{ $idea->description }}
-                </div>
-            </x-card>
+            @if ($idea->description)
+                <x-card class="mt-6">
+                    <div class="text-foreground prose prose-invert max-w-none cursor-pointer">
+                        {{ $idea->description }}
+                    </div>
+                </x-card>
+            @endif
 
             @if ($idea->links->count())
                 <div>
                     <h3 class="font-bold text-xl mt-6">Links</h3>
                     <div class="mt-3 space-y-2">
                         @foreach($idea->links as $link)
-                            <x-card :href="$link" target="_blank" class="text-primary font-medium flex gap-x-3 items-center">
-                                <x-icons.external />
+                            <x-card
+                                :href="$link"
+                                target="_blank"
+                                class="text-primary font-medium flex gap-x-3 items-center"
+                            >
+                                <x-icons.external/>
                                 {{ $link }}
                             </x-card>
                         @endforeach
