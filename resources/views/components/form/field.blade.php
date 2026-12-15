@@ -12,9 +12,7 @@
             {{ $attributes->merge([
                 'class' => 'textarea',
             ]) }}
-        >
-            {{ old($name) }}
-        </textarea>
+        >{{ old($name) }}</textarea>
     @else
         <input
             id="{{ $name }}"
