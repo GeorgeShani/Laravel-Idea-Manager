@@ -24,7 +24,7 @@
             name="{{ $name }}"
             value="{{ old($name, $value) }}"
             {{ $attributes->merge([
-                'type' => 'text',
+                'type' => $type,
                 'class' => 'input',
             ]) }}
         />
