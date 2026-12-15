@@ -12,6 +12,10 @@ it('creates a new idea', function () {
         ->fill('title', 'Some example title')
         ->click('@button-status-completed')
         ->fill('description', 'An example description')
+        ->fill('@new-link', 'https://giorgishanidze.dev')
+        ->click('@add-new-link')
+        ->fill('@new-link', 'https://claude.ai')
+        ->click('@add-new-link')
         ->click('Create')
         ->assertPathIs('/ideas');
 
@@ -19,5 +23,6 @@ it('creates a new idea', function () {
         'title' => 'Some example title',
         'status' => 'completed',
         'description' => 'An example description',
+        'links' => ['https://giorgishanidze.dev', 'https://claude.ai']
     ]);
 });

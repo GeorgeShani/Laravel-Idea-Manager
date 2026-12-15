@@ -12,7 +12,7 @@
                 data-test="create-idea-button"
                 type="button"
             >
-                <img src="/images/create-idea-text.png" alt="What's the idea, bruh?..." width="400px" />
+                <img src="/images/create-idea-text.png" alt="What's the idea, bruh?..." width="400px"/>
             </x-card>
         </header>
 
@@ -52,7 +52,15 @@
         </div>
 
         <x-modal name="create-idea" title="New Idea">
-            <form x-data="{ status: 'pending' }" action="{{ route('idea.store') }}" method="POST">
+            <form
+                x-data="{
+                    status: 'pending',
+                    newLink: '',
+                    links: []
+                }"
+                action="{{ route('idea.store') }}"
+                method="POST"
+            >
                 @csrf
 
                 <div class="space-y-6">
@@ -80,10 +88,10 @@
                                 </button>
                             @endforeach
 
-                            <input type="hidden" name="status" :value="status" />
+                            <input type="hidden" name="status" :value="status"/>
                         </div>
 
-                        <x-form.error name="status" />
+                        <x-form.error name="status"/>
                     </div>
 
                     <x-form.field
@@ -92,6 +100,50 @@
                         type="textarea"
                         placeholder="Describe your idea..."
                     />
+
+                    <div>
+                        <fieldset class="space-y-3">
+                            <legend class="label">Links</legend>
+
+                            <div class="flex items-center gap-x-2">
+                                <input
+                                    x-model="newLink"
+                                    type="url"
+                                    id="new-link"
+                                    data-test="new-link"
+                                    placeholder="http://example.com"
+                                    autocomplete="url"
+                                    class="input flex-1"
+                                    spellcheck="false"
+                                />
+                                <button
+                                    type="button"
+                                    @click="links.push(newLink.trim()); newLink = '';"
+                                    :disabled="newLink.trim().length === 0"
+                                    aria-label="Add a new link"
+                                    data-test="add-new-link"
+                                    class="form-muted-icon"
+                                >
+                                    <x-icons.close class="rotate-45"/>
+                                </button>
+                            </div>
+
+                            <template x-for="(link, index) in links">
+                                <div class="flex items-center gap-x-2">
+                                    <input name="links[]" :value="link" class="input" readonly />
+
+                                    <button
+                                        type="button"
+                                        @click="links.splice(index, 1)"
+                                        aria-label="Remove link"
+                                        class="form-muted-icon"
+                                    >
+                                        <x-icons.close />
+                                    </button>
+                                </div>
+                            </template>
+                        </fieldset>
+                    </div>
 
                     <div class="flex justify-end gap-x-5">
                         <button type="button" @click="$dispatch('close-modal')">Cancel</button>
