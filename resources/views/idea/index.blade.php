@@ -128,7 +128,7 @@
                                 </button>
                             </div>
 
-                            <template x-for="(link, index) in links">
+                            <template x-for="(link, index) in links" :key="link">
                                 <div class="flex items-center gap-x-2">
                                     <input name="links[]" :value="link" class="input" readonly />
 
