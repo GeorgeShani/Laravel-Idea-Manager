@@ -1,6 +1,8 @@
 <?php
 
-it('registers a user', function () {
+declare(strict_types=1);
+
+it('registers a user', function (): void {
     visit('/register')
         ->fill('name', 'John Doe')
         ->fill('email', 'john@example.com')
@@ -16,7 +18,7 @@ it('registers a user', function () {
     ]);
 });
 
-it('requires a valid email', function () {
+it('requires a valid email', function (): void {
     visit('/register')
         ->fill('name', 'John Doe')
         ->fill('email', 'john123')

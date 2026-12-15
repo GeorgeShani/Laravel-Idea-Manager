@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Actions;
 
 use App\Models\User;
@@ -20,10 +22,10 @@ class CreateIdea
             $data['image_path'] = $attributes['image']->store('ideas', 'public');
         }
 
-        DB::transaction(function () use ($data, $attributes) {
+        DB::transaction(function () use ($data, $attributes): void {
             $idea = $this->user->ideas()->create($data);
 
-            $steps = collect($attributes['steps'] ?? [])->map(fn ($step) => ['description' => $step]);
+            $steps = collect($attributes['steps'] ?? [])->map(fn ($step): array => ['description' => $step]);
 
             $idea->steps()->createMany($steps);
         });

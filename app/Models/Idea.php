@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\IdeaStatus;
@@ -39,7 +41,7 @@ class Idea extends Model
         $totalCount = $user->ideas()->count();
 
         return collect(IdeaStatus::cases())
-            ->mapWithKeys(fn ($status) => [
+            ->mapWithKeys(fn ($status): array => [
                 $status->value => $counts->get($status->value, 0),
             ])
             ->put('all', $totalCount);

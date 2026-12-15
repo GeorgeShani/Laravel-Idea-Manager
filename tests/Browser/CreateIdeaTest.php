@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
-it('creates a new idea', function () {
+it('creates a new idea', function (): void {
     $this->actingAs($user = User::factory()->create());
 
     $image = UploadedFile::fake()->image('idea.png');
@@ -35,11 +35,9 @@ it('creates a new idea', function () {
         'status' => 'completed',
         'description' => 'An example description',
         'links' => ['https://giorgishanidze.dev', 'https://claude.ai'],
-    ]);
-
-    expect($idea->steps)->toHaveCount(2);
-
-    expect($idea->image_path)->not->toBeNull();
+    ])
+        ->and($idea->steps)->toHaveCount(2)
+        ->and($idea->image_path)->not->toBeNull();
 
     Storage::disk('public')->assertExists($idea->image_path);
     Storage::disk('public')->delete($idea->image_path);

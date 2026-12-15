@@ -1,8 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -10,7 +14,7 @@ use Illuminate\Validation\Rule;
 class RegisteredUserController extends Controller
 {
     //
-    public function create()
+    public function create(): Factory|View
     {
         return view('auth.register');
     }

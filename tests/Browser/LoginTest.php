@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\User;
 
-it('logs a user in', function () {
+it('logs a user in', function (): void {
     User::factory()->create([
         'email' => 'john@example.com',
         'password' => 'password123',
@@ -17,7 +19,7 @@ it('logs a user in', function () {
     $this->assertAuthenticated();
 });
 
-it('logs a user out', function () {
+it('logs a user out', function (): void {
     $user = User::factory()->create();
 
     $this->actingAs($user);
