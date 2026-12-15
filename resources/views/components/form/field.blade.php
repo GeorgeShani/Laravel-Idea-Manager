@@ -1,4 +1,9 @@
-@props(['label' => false, 'name', 'type' => 'text'])
+@props([
+    'label' => false,
+    'name',
+    'type' => 'text',
+    'value' => null
+])
 
 <div class="space-y-2">
     @if ($label)
@@ -12,12 +17,12 @@
             {{ $attributes->merge([
                 'class' => 'textarea',
             ]) }}
-        >{{ old($name) }}</textarea>
+        >{{ old($name, $value) }}</textarea>
     @else
         <input
             id="{{ $name }}"
             name="{{ $name }}"
-            value="{{ old($name) }}"
+            value="{{ old($name, $value) }}"
             {{ $attributes->merge([
                 'type' => 'text',
                 'class' => 'input',
