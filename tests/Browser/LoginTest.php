@@ -14,7 +14,7 @@ it('logs a user in', function (): void {
         ->fill('email', 'john@example.com')
         ->fill('password', 'password123')
         ->click('@login-button')
-        ->assertPathIs('/');
+        ->assertPathIs('/ideas');
 
     $this->assertAuthenticated();
 });
