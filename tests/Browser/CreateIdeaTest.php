@@ -3,15 +3,20 @@
 declare(strict_types=1);
 
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 it('creates a new idea', function () {
     $this->actingAs($user = User::factory()->create());
+
+    $image = UploadedFile::fake()->image('idea.png');
 
     visit('/ideas')
         ->click('@create-idea-button')
         ->fill('title', 'Some example title')
         ->click('@button-status-completed')
         ->fill('description', 'An example description')
+        ->attach('image', $image->getRealPath())
         ->fill('@new-link', 'https://giorgishanidze.dev')
         ->click('@add-new-link')
         ->fill('@new-link', 'https://claude.ai')
@@ -19,10 +24,17 @@ it('creates a new idea', function () {
         ->click('Create')
         ->assertPathIs('/ideas');
 
-    expect($user->ideas()->first())->toMatchArray([
+    $idea = $user->ideas()->first();
+
+    expect($idea)->toMatchArray([
         'title' => 'Some example title',
         'status' => 'completed',
         'description' => 'An example description',
-        'links' => ['https://giorgishanidze.dev', 'https://claude.ai']
+        'links' => ['https://giorgishanidze.dev', 'https://claude.ai'],
     ]);
+
+    expect($idea->image_path)->not->toBeNull();
+    Storage::disk('public')->assertExists($idea->image_path);
+
+    Storage::disk('public')->delete($idea->image_path);
 });
