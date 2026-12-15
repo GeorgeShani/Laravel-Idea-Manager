@@ -56,7 +56,9 @@
                 x-data="{
                     status: 'pending',
                     newLink: '',
-                    links: []
+                    links: [],
+                    newStep: '',
+                    steps: [],
                 }"
                 action="{{ route('idea.store') }}"
                 method="POST"
@@ -103,7 +105,65 @@
 
                     <div>
                         <fieldset class="space-y-3">
+                            <legend class="label">Actionable Steps</legend>
+
+                            <template x-for="(step, index) in steps" :key="step">
+                                <div class="flex items-center gap-x-2">
+                                    <input name="steps[]" :value="step" class="input" readonly />
+
+                                    <button
+                                        type="button"
+                                        @click="steps.splice(index, 1)"
+                                        aria-label="Remove step"
+                                        class="form-muted-icon"
+                                    >
+                                        <x-icons.close />
+                                    </button>
+                                </div>
+                            </template>
+
+                            <div class="flex items-center gap-x-2">
+                                <input
+                                    x-model="newStep"
+                                    id="new-step"
+                                    data-test="new-step"
+                                    placeholder="What needs to be done?"
+                                    class="input flex-1"
+                                    spellcheck="false"
+                                />
+                                <button
+                                    type="button"
+                                    @click="steps.push(newStep.trim()); newStep = '';"
+                                    :disabled="newStep.trim().length === 0"
+                                    aria-label="Add a new link"
+                                    data-test="add-new-step"
+                                    class="form-muted-icon"
+                                >
+                                    <x-icons.close class="rotate-45"/>
+                                </button>
+                            </div>
+                        </fieldset>
+                    </div>
+
+
+                    <div>
+                        <fieldset class="space-y-3">
                             <legend class="label">Links</legend>
+
+                            <template x-for="(link, index) in links" :key="link">
+                                <div class="flex items-center gap-x-2">
+                                    <input name="links[]" :value="link" class="input" readonly />
+
+                                    <button
+                                        type="button"
+                                        @click="links.splice(index, 1)"
+                                        aria-label="Remove link"
+                                        class="form-muted-icon"
+                                    >
+                                        <x-icons.close />
+                                    </button>
+                                </div>
+                            </template>
 
                             <div class="flex items-center gap-x-2">
                                 <input
@@ -127,21 +187,6 @@
                                     <x-icons.close class="rotate-45"/>
                                 </button>
                             </div>
-
-                            <template x-for="(link, index) in links" :key="link">
-                                <div class="flex items-center gap-x-2">
-                                    <input name="links[]" :value="link" class="input" readonly />
-
-                                    <button
-                                        type="button"
-                                        @click="links.splice(index, 1)"
-                                        aria-label="Remove link"
-                                        class="form-muted-icon"
-                                    >
-                                        <x-icons.close />
-                                    </button>
-                                </div>
-                            </template>
                         </fieldset>
                     </div>
 
