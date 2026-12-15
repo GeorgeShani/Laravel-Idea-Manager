@@ -8,7 +8,7 @@
         x-data="{
             status: @js(old('status', $idea->status->value)),
             newLink: '',
-            links: @js(old('links', $idea->links ?? [])),
+            links: @js(old('links', $idea->links?->toArray() ?? [])),
             newStep: '',
             steps: @js(old('steps', $idea->steps->map(fn ($step) => $step->description))),
         }"
@@ -69,7 +69,7 @@
                     <div class="space-y-2">
                         <img src="{{ asset('storage/' . $idea->image_path) }}"
                              class="w-full h-48 object-cover rounded-lg" alt=""/>
-                        <button class="btn btn-outlined h-10 w-full" form="delete-idea-form">
+                        <button class="btn btn-outlined h-10 w-full" form="delete-image-form">
                             Remove Image
                         </button>
                     </div>
