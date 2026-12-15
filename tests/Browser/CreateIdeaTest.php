@@ -17,6 +17,10 @@ it('creates a new idea', function () {
         ->click('@button-status-completed')
         ->fill('description', 'An example description')
         ->attach('image', $image->getRealPath())
+        ->fill('@new-step', 'Some example step')
+        ->click('@add-new-step')
+        ->fill('@new-step', 'Another example step')
+        ->click('@add-new-step')
         ->fill('@new-link', 'https://giorgishanidze.dev')
         ->click('@add-new-link')
         ->fill('@new-link', 'https://claude.ai')
@@ -33,8 +37,10 @@ it('creates a new idea', function () {
         'links' => ['https://giorgishanidze.dev', 'https://claude.ai'],
     ]);
 
-    expect($idea->image_path)->not->toBeNull();
-    Storage::disk('public')->assertExists($idea->image_path);
+    expect($idea->steps)->toHaveCount(2);
 
+    expect($idea->image_path)->not->toBeNull();
+
+    Storage::disk('public')->assertExists($idea->image_path);
     Storage::disk('public')->delete($idea->image_path);
 });
