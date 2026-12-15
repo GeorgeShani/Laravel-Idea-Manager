@@ -135,7 +135,7 @@
                                     type="button"
                                     @click="steps.push(newStep.trim()); newStep = '';"
                                     :disabled="newStep.trim().length === 0"
-                                    aria-label="Add a new link"
+                                    aria-label="Add a new step"
                                     data-test="add-new-step"
                                     class="form-muted-icon"
                                 >
