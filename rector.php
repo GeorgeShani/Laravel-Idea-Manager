@@ -3,10 +3,6 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
-use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictTypedCallRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnUnionTypeRector;
-use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
 use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 
 /** @noinspection PhpUnhandledExceptionInspection */
@@ -24,13 +20,9 @@ return RectorConfig::configure()
         __DIR__.'/bootstrap/cache',
         __DIR__.'/storage',
         __DIR__.'/vendor',
-        AddClosureVoidReturnTypeWhereNoReturnRector::class,
-        ReturnTypeFromStrictTypedCallRector::class,
-        ReturnUnionTypeRector::class,
         SafeDeclareStrictTypesRector::class => [
             __DIR__.'/resources/views',
         ],
-        AddArrowFunctionReturnTypeRector::class,
     ])
     ->withPhpSets()
     ->withImportNames()
