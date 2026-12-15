@@ -6,7 +6,12 @@
                 Back to Ideas
             </a>
             <div class="gap-x-3 flex items-center">
-                <button class="btn btn-outlined">
+                <button
+                    x-data
+                    class="btn btn-outlined"
+                    data-test="edit-idea-button"
+                    @click="$dispatch('open-modal', 'edit-idea')"
+                >
                     <x-icons.external/>
                     Edit Idea
                 </button>
@@ -91,5 +96,7 @@
                 </div>
             @endif
         </div>
+
+        <x-idea.modal :idea="$idea" />
     </div>
 </x-layout>
