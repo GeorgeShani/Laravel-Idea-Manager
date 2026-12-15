@@ -1,19 +1,31 @@
-@props(['label', 'name'])
+@props(['label' => false, 'name', 'type' => 'text'])
 
 <div class="space-y-2">
-    <label for="{{ $name }}" class="label">{{ $label }}</label>
+    @if ($label)
+        <label for="{{ $name }}" class="label">{{ $label }}</label>
+    @endif
 
-    <input
-        id="{{ $name }}"
-        name="{{ $name }}"
-        value="{{ old($name) }}"
-        {{ $attributes->merge([
-            'type' => 'text',
-            'class' => 'input',
-        ]) }}
-    />
+    @if ($type === 'textarea')
+        <textarea
+            id="{{ $name }}"
+            name="{{ $name }}"
+            {{ $attributes->merge([
+                'class' => 'textarea',
+            ]) }}
+        >
+            {{ old($name) }}
+        </textarea>
+    @else
+        <input
+            id="{{ $name }}"
+            name="{{ $name }}"
+            value="{{ old($name) }}"
+            {{ $attributes->merge([
+                'type' => 'text',
+                'class' => 'input',
+            ]) }}
+        />
+    @endif
 
-    @error($name)
-        <p class="error">{{ $message }}</p>
-    @enderror
+    <x-form.error name="{{ $name }}" />
 </div>
