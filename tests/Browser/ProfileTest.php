@@ -18,13 +18,13 @@ it('edits a profile', function (): void {
         ->assertValue('name', $user->name)
         ->fill('name', 'New Name')
         ->assertValue('email', $user->email)
-        ->fill('email', 'new@exmple.com')
+        ->fill('email', 'new@example.com')
         ->click('Update Account')
         ->assertSee('Profile updated successfully.');
 
     expect($user->fresh())->toMatchArray([
         'name' => 'New Name',
-        'email' => 'new@exmple.com',
+        'email' => 'new@example.com',
     ]);
 });
 
@@ -39,7 +39,7 @@ it('notifies the original email if updated', function (): void {
 
     visit(route('profile.edit'))
         ->assertValue('name', $user->name)
-        ->fill('email', 'new@exmple.com')
+        ->fill('email', 'new@example.com')
         ->click('Update Account')
         ->assertSee('Profile updated successfully.');
 
