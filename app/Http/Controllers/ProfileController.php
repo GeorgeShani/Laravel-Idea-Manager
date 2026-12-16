@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Notifications\EmailChanged;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
@@ -14,7 +16,7 @@ use Illuminate\Validation\Rules\Password;
 class ProfileController extends Controller
 {
     //
-    public function edit()
+    public function edit(): Factory|View
     {
         return view('profile.edit', [
             'user' => Auth::user(),
