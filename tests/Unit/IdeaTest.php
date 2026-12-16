@@ -24,3 +24,14 @@ test('it can have steps', function (): void {
 
     expect($idea->fresh()->steps)->toHaveCount(1);
 });
+
+test('it renders the description as markdown', function (): void {
+    $idea = Idea::factory()->make([
+        'description' => "# Title\n\nSome **bold** text and <mark>raw html</mark>.",
+    ]);
+
+    expect($idea->formattedDescription)
+        ->toContain('<h1>Title</h1>')
+        ->toContain('<strong>bold</strong>')
+        ->toContain('<mark>raw html</mark>');
+});
