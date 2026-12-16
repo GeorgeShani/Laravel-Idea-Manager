@@ -25,7 +25,10 @@ class CreateIdea
         DB::transaction(function () use ($data, $attributes): void {
             $idea = $this->user->ideas()->create($data);
 
-            $steps = collect($attributes['steps'] ?? [])->map(fn ($step): array => ['description' => $step]);
+            $steps = collect($attributes['steps'] ?? [])->map(fn ($step): array => [
+                'description' => $step['description'],
+                'completed' => $step['completed'] ?? false,
+            ]);
 
             $idea->steps()->createMany($steps);
         });

@@ -10,7 +10,7 @@
             newLink: '',
             links: @js(old('links', $idea->links?->toArray() ?? [])),
             newStep: '',
-            steps: @js(old('steps', $idea->steps->map(fn ($step) => $step->description))),
+            steps: @js(old('steps', $idea->steps->map->only(['id', 'description', 'completed']))),
         }"
         method="POST"
         action="{{ $idea->exists ? route('idea.update', $idea) : route('idea.store') }}"
@@ -84,9 +84,10 @@
                 <fieldset class="space-y-3">
                     <legend class="label">Actionable Steps</legend>
 
-                    <template x-for="(step, index) in steps" :key="step">
+                    <template x-for="(step, index) in steps" :key="step.id ?? `new-${index}`">
                         <div class="flex items-center gap-x-2">
-                            <input name="steps[]" :value="step" class="input" readonly/>
+                            <input :name="`steps[${index}][description]`" :value="step.description" class="input" readonly/>
+                            <input type="hidden" :name="`steps[${index}][completed]`" :value="step.completed ? 1 : 0"/>
 
                             <button
                                 type="button"
@@ -110,7 +111,7 @@
                         />
                         <button
                             type="button"
-                            @click="steps.push(newStep.trim()); newStep = '';"
+                            @click="steps.push({ description: newStep.trim(), completed: false}); newStep = '';"
                             :disabled="newStep.trim().length === 0"
                             aria-label="Add a new step"
                             data-test="add-new-step"
