@@ -28,7 +28,7 @@
             @endforeach
         </div>
 
-        <div class="mt-10 text-muted-foreground">
+        <div class="my-10 text-muted-foreground">
             <div class="grid md:grid-cols-2 gap-6">
                 @forelse($ideas as $idea)
                     <x-card href="{{ route('idea.show', $idea) }}">
