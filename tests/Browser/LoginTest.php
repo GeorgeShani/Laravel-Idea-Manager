@@ -24,7 +24,9 @@ it('logs a user out', function (): void {
 
     $this->actingAs($user);
 
-    visit('/')->click('Log Out');
+    visit('/')
+        ->click('Log Out')
+        ->assertRoute('login');
 
     $this->assertGuest();
 });
