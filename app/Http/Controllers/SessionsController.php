@@ -42,6 +42,6 @@ class SessionsController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->intended('idea.index')->with('success', 'You have been logged out');
+        return redirect()->route('idea.index')->with('success', 'You have been logged out');
     }
 }
