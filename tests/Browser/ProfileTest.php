@@ -43,7 +43,5 @@ it('notifies the original email if updated', function (): void {
         ->click('Update Account')
         ->assertSee('Profile updated successfully.');
 
-    Notification::assertSentOnDemand(EmailChanged::class, function (EmailChanged $notification, $routes, $notifiable) use ($originalEmail) {
-        return $notifiable->routes['mail'] === $originalEmail;
-    });
+    Notification::assertSentOnDemand(EmailChanged::class, fn (EmailChanged $notification, $routes, $notifiable): bool => $notifiable->routes['mail'] === $originalEmail);
 });
